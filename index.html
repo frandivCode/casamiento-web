@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b162c" />
+    <title>Casamiento de Romi y Mati</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Lora:wght@400;600&family=MonteCarlo&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.lordicon.com/lordicon.js" defer></script>
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="envelope-locked">
+
+    <div class="envelope-overlay" id="envelopeOverlay" role="dialog" aria-modal="true"
+        aria-label="Invitación de boda de Romina y Matías">
+        <div class="envelope__half envelope__half--top">
+            <svg class="corner corner--tl" aria-hidden="true">
+                <use href="#corner-ornament" />
+            </svg>
+            <svg class="corner corner--tr" aria-hidden="true">
+                <use href="#corner-ornament" />
+            </svg>
+            <p class="envelope__label">Tenemos el honor de invitarte</p>
+        </div>
+
+        <div class="envelope__half envelope__half--bottom">
+            <svg class="corner corner--bl" aria-hidden="true">
+                <use href="#corner-ornament" />
+            </svg>
+            <svg class="corner corner--br" aria-hidden="true">
+                <use href="#corner-ornament" />
+            </svg>
+        </div>
+
+        <button type="button" class="wax-seal" id="waxSealBtn" aria-label="Abrir invitación">
+            <span class="wax-seal__ring">
+                <span class="wax-seal__initials">R <span>&amp;</span> M</span>
+            </span>
+        </button>
+    </div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="audio-boda.m4a" type="audio/mpeg" />
+    </audio>
+
+    <button type="button" class="music-btn" id="musicToggle" aria-label="Silenciar música" aria-pressed="false" hidden>
+        <span class="music-bars music-btn__icon--on" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+
+        <svg class="music-btn__icon music-btn__icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <svg aria-hidden="true" class="svg-defs">
+        <defs>
+            <symbol id="corner-ornament" viewBox="0 0 100 100">
+                <radialGradient id="petalBaseGrad" cx="50%" cy="88%" r="78%" fx="50%" fy="92%">
+                    <stop offset="0%" stop-color="#e5d6b5" />
+                    <stop offset="22%" stop-color="#f3ede0" />
+                    <stop offset="68%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#f2efe9" />
+                </radialGradient>
+
+                <linearGradient id="petalFoldShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#cfc3ab" stop-opacity="0.38" />
+                    <stop offset="55%" stop-color="#e8e0cf" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+
+                <linearGradient id="petalHighlight" x1="20%" y1="0%" x2="80%" y2="90%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                    <stop offset="60%" stop-color="#ffffff" stop-opacity="0.2" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+
+                <symbol id="rose-petal-1" viewBox="0 0 100 100">
+                    <path fill="url(#petalBaseGrad)"
+                        d="M50,94 C34,88 11,72 9,46 C7,23 24,10 42,12 C47,12.5 50,15 53,13 C70,9 91,22 91,45 C91,71 66,88 50,94 Z" />
+                    <path fill="url(#petalFoldShadow)"
+                        d="M50,93 C44,72 36,48 41,14 C25,13 11,26 11,46 C12,69 33,86 50,93 Z" />
+                    <path fill="url(#petalHighlight)"
+                        d="M52,90 C56,64 60,38 55,15 C72,13 88,26 88,45 C88,67 68,83 52,90 Z" />
+                </symbol>
+
+                <symbol id="rose-petal-2" viewBox="0 0 100 100">
+                    <path fill="url(#petalBaseGrad)"
+                        d="M24,88 C13,69 14,36 32,20 C49,6 76,12 88,29 C77,35 69,48 69,64 C69,78 52,89 24,88 Z" />
+                    <path fill="url(#petalFoldShadow)"
+                        d="M25,87 C32,64 46,42 74,24 C60,13 42,14 31,24 C17,38 16,67 25,87 Z" />
+                    <path fill="url(#petalHighlight)"
+                        d="M28,86 C48,84 65,75 66,61 C66,46 73,35 84,29 C74,23 56,34 44,54 C36,67 31,78 28,86 Z" />
+                </symbol>
+
+                <symbol id="rose-petal-3" viewBox="0 0 100 100">
+                    <path fill="url(#petalBaseGrad)"
+                        d="M48,93 C25,87 13,66 15,44 C17,22 36,10 55,12 C75,14 87,32 83,54 C79,75 64,89 48,93 Z" />
+                    <path fill="url(#petalFoldShadow)"
+                        d="M48,92 C54,68 58,42 52,13 C35,12 19,24 17,44 C15,65 27,85 48,92 Z" />
+                    <path fill="url(#petalHighlight)"
+                        d="M51,90 C65,84 77,71 80,53 C83,35 73,18 56,14 C61,39 58,66 51,90 Z" />
+                </symbol>
+            </symbol>
+        </defs>
+    </svg>
+
+    <header class="hero" id="inicio">
+        <div class="hero__overlay" aria-hidden="true"></div>
+        <div class="sparkles" aria-hidden="true"></div>
+        <div class="petals-container" id="petalsContainer" aria-hidden="true"></div>
+
+        <div class="container hero__content reveal">
+            <div class="hero__content--casamiento">
+                <p class="hero__eyebrow">¡Nos Casamos!</p>
+                <h1 class="hero__title">Romina y Matías</h1>
+                <p class="hero__subtitle">
+                    “Hay historias que parecen escritas en un cuento, pero la nuestra se volvió real el día que
+                    decidimos caminar juntos para siempre.”
+                </p>
+                <a href="#historia" class="hero__scroll" aria-label="Bajar a nuestra historia">
+                    <span>Descubrir invitación</span>
+                    <span class="hero__arrow" aria-hidden="true">↓</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section section--light" id="historia">
+            <div class="container">
+                <article class="vintage-frame vintage-frame--card reveal">
+                    <svg class="corner corner--tl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--tr" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--bl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--br" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+
+                    <div class="icon-wrapper">
+                        <lord-icon src="https://cdn.lordicon.com/aydxrkfl.json" trigger="loop" delay="1500"
+                            colors="primary:#0f2143,secondary:#c9a66b" style="width:76px;height:76px">
+                        </lord-icon>
+                    </div>
+
+                    <h2 class="section__title">Nuestra Historia</h2>
+                    <div class="divider divider--dark" aria-hidden="true"><span>✦</span></div>
+
+                    <p class="section__text">
+                        Todo empezó con una charla casual que ninguno de los dos quería que terminara. Entre cafés
+                        compartidos, risas cómplices y sueños que poco a poco fueron tomando la misma dirección,
+                        descubrimos que el mejor lugar del mundo era simplemente estar el uno al lado del otro.
+                    </p>
+                    <p class="section__text">
+                        Hoy queremos celebrar este capítulo tan especial rodeados de las personas que más queremos.
+                        ¡Faltás vos para que la noche sea mágica!
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section--dark" id="evento">
+            <div class="container">
+
+                <article class="vintage-frame vintage-frame--card vintage-frame--dark reveal">
+                    <svg class="corner corner--tl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--tr" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--bl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--br" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+
+                    <p class="badge">Reservá el día</p>
+                    <h2 class="section__title section__title--light">Sábado 6 de Febrero</h2>
+                    <p class="section__meta">2027 • 21:00 hs</p>
+
+                    <div class="countdown" id="countdown" aria-label="Cuenta regresiva para la boda">
+                        <div class="countdown__item">
+                            <span class="countdown__num" id="days">00</span>
+                            <span class="countdown__label">Días</span>
+                        </div>
+                        <div class="countdown__item">
+                            <span class="countdown__num" id="hours">00</span>
+                            <span class="countdown__label">Hs</span>
+                        </div>
+                        <div class="countdown__item">
+                            <span class="countdown__num" id="minutes">00</span>
+                            <span class="countdown__label">Min</span>
+                        </div>
+                        <div class="countdown__item">
+                            <span class="countdown__num" id="seconds">00</span>
+                            <span class="countdown__label">Seg</span>
+                        </div>
+                    </div>
+
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Casamiento+Romina+y+Mat%C3%ADas&dates=20270207T000000Z/20270207T080000Z&details=%C2%A1Nos+casamos!+Te+esperamos+para+celebrar+juntos.&location=Santuario+San+Roque"
+                        target="_blank" rel="noopener noreferrer" class="btn btn--gold">
+                        Agendar Fecha
+                    </a>
+                </article>
+
+                <div class="cards-grid">
+                    <!-- Ceremonia -->
+                    <article class="vintage-frame vintage-frame--card vintage-frame--dark reveal">
+                        <svg class="corner corner--tl" aria-hidden="true">
+                            <use href="#corner-ornament" />
+                        </svg>
+                        <svg class="corner corner--tr" aria-hidden="true">
+                            <use href="#corner-ornament" />
+                        </svg>
+                        <svg class="corner corner--bl" aria-hidden="true">
+                            <use href="#corner-ornament" />
+                        </svg>
+                        <svg class="corner corner--br" aria-hidden="true">
+                            <use href="#corner-ornament" />
+                        </svg>
+
+                        <lord-icon src="https://cdn.lordicon.com/fshosubk.json" trigger="loop" delay="1500"
+                            colors="primary:#ffffff,secondary:#c9a66b" style="width:76px;height:76px">
+                        </lord-icon>
+                        <h3 class="card__title">Ceremonia</h3>
+                        <p class="card__highlight">20:45 hs</p>
+                        <p class="card__place">Santuario San Roque</p>
+                        <p class="card__address">Bernardino Rivadia, Villa de Soto</p>
+
+                        <a href="https://www.google.com/maps/place/Iglesia+San+Roque/@-30.8554658,-64.9857673,19z/data=!4m15!1m8!3m7!1s0x942dc99da8ecd811:0x3585dbef69a546d0!2sIglesia+San+Roque!8m2!3d-30.855484!4d-64.9857788!10e1!16s%2Fg%2F1hdzkqjxs!3m5!1s0x942dc99da8ecd811:0x3585dbef69a546d0!8m2!3d-30.855484!4d-64.9857788!16s%2Fg%2F1hdzkqjxs?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
+                            target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">
+                            Ver ubicación
+                        </a>
+                    </article>
+
+                    <!-- Fiesta -->
+                    <article class="vintage-frame vintage-frame--card vintage-frame--dark reveal">
+                        <svg class="corner corner--tl" aria-hidden="true">
+                            <use href="#corner-ornament" />
+                        </svg>
+                        <svg class="corner corner--tr" aria-hidden="true">
+                            <use href="#corner-ornament" />
+                        </svg>
+                        <svg class="corner corner--bl" aria-hidden="true">
+                            <use href="#corner-ornament" />
+                        </svg>
+                        <svg class="corner corner--br" aria-hidden="true">
+                            <use href="#corner-ornament" />
+                        </svg>
+
+                        <lord-icon src="https://cdn.lordicon.com/yvgmrqny.json" trigger="loop" delay="1500"
+                            colors="primary:#ffffff,secondary:#c9a66b" style="width:76px;height:76px">
+                        </lord-icon>
+                        <h3 class="card__title">Fiesta</h3>
+                        <p class="card__highlight">21:00 hs</p>
+                        <p class="card__place">Club Juventud Unida</p>
+                        <p class="card__address">J.I. Peralta 831, Villa de Soto</p>
+
+                        <a href="https://www.google.com/maps/place/Club.Atletico.Juventud.Unida/@-30.854269,-64.9834656,17z/data=!3m1!4b1!4m6!3m5!1s0x942dc99e4587ec4d:0xa3d161cc6f417e19!8m2!3d-30.8542736!4d-64.9808907!16s%2Fg%2F11c5g5p1my?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D"
+                            target="_blank" rel="noopener noreferrer" class="btn btn--outline-light">
+                            Ver ubicación
+                        </a>
+                    </article>
+                </div>
+
+                <!-- Dress Code -->
+                <article class="vintage-frame vintage-frame--card vintage-frame--dark reveal">
+                    <svg class="corner corner--tl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--tr" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--bl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--br" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+
+                    <lord-icon src="https://cdn.lordicon.com/bencqunn.json" trigger="loop" delay="1500"
+                        colors="primary:#ffffff,secondary:#c9a66b" style="width:76px;height:76px">
+                    </lord-icon>
+
+                    <h3 class="card__title">Dress Code</h3>
+                    <p class="card__highlight">Cocktail</p>
+                    <p class="section__text section__text--light">
+                        Queremos que te sientas cómodo/a y radiante para bailar toda la noche.
+                    </p>
+
+                    <button type="button" class="btn btn--gold" id="openDressModal">
+                        ¿Cómo puedo ir vestido?
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="photo-banner" aria-label="Fotografía de Romina y Matías">
+            <div class="photo-banner__overlay" aria-hidden="true"></div>
+            <div class="container photo-banner__content reveal">
+                <div class="vintage-frame vintage-frame--banner">
+                    <p class="photo-banner__quote">“Sos mi hoy y todos mis mañanas.”</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--dark" id="rsvp">
+            <div class="container">
+                <article class="vintage-frame vintage-frame--card vintage-frame--dark reveal">
+                    <svg class="corner corner--tl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--tr" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--bl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--br" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+
+                    <lord-icon src="https://cdn.lordicon.com/heqlbljj.json" trigger="loop" delay="1500"
+                        colors="primary:#ffffff,secondary:#c9a66b" style="width:76px;height:76px">
+                    </lord-icon>
+
+                    <h2 class="section__title section__title--light">Confirmación de Asistencia</h2>
+
+                    <p class="section__text section__text--light">
+                        Para una mejor organización te pedimos confirmar presencia <strong>antes del Domingo 15 de
+                            Diciembre</strong>.
+                    </p>
+                    <div class="divider" aria-hidden="true"><span>✦</span></div>
+                    <h2 class="section__title section__title--light">Valor de la Tarjeta</h2>
+
+                    <p class="section__text section__text--light">
+                        <strong>$50.000</strong>
+                    </p>
+                    <p class="section__text section__text--light">
+                        Tenes tiempo de pagar el valor de la tarjeta hasta <strong>el 15 de enero.</strong>
+                    </p>
+                    <a href="https://wa.me/5493549635027?text=%C2%A1Hola%20Romi!%20Confirmo%20mi%20asistencia"
+                        target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+                        Confirmar asistencia
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section--light section--compact" id="solo-adultos">
+            <div class="container">
+                <article class="vintage-frame vintage-frame--card vintage-frame--soft reveal">
+                    <svg class="corner corner--tl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--tr" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--bl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--br" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+
+                    <img src="./img/lunita.webp" alt="luna icono">
+                    <h2 class="section__title">¡Atención Papis!</h2>
+                    <div class="divider divider--dark" aria-hidden="true"><span>✦</span></div>
+
+                    <p class="section__text">
+                        No hay dudas de que amamos a nuestros ahijados y sobrinos de corazón, pero queremos que
+                        disfruten esta
+                        noche tanto
+                        como nosotros, y por el formato de la celebración el evento es <strong>únicamente para mayores
+                            de
+                            edad</strong>.
+                    </p>
+
+                    <p class="soft-note">
+                        ¡Los niños, esta vez, se quedan en casa haciendo una pijamada! Gracias por comprender.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section section--dark" id="regalos">
+            <div class="container">
+                <article class="vintage-frame vintage-frame--dark reveal">
+                    <svg class="corner corner--tl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--tr" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--bl" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+                    <svg class="corner corner--br" aria-hidden="true">
+                        <use href="#corner-ornament" />
+                    </svg>
+
+                    <lord-icon src="https://cdn.lordicon.com/kezeezyg.json" trigger="loop" delay="1500"
+                        colors="primary:#ffffff,secondary:#c9a66b" style="width:76px;height:76px">
+                    </lord-icon>
+
+                    <h2 class="section__title section__title--light">Regalos</h2>
+                    <div class="divider divider--dark" aria-hidden="true"><span>✦</span></div>
+
+                    <p class="section__text section__text--light">
+                        Tu presencia es lo más importante para nosotros. Si además querés hacernos un regalo te contamos
+                        como hacerlo.
+                    </p>
+
+                    <button type="button" class="btn btn--gold" id="toggleBankBtn" aria-expanded="false"
+                        aria-controls="bankDetails">
+                        Ver datos bancarios
+                    </button>
+
+                    <div class="bank-box" id="bankDetails" hidden>
+                        <p class="bank-box__item"><strong>Titular:</strong> Romina Zapata</p>
+                        <p class="bank-box__item"><strong>Banco:</strong> Personal Pay</p>
+
+                        <div class="copy-row">
+                            <span><strong>Alias:</strong> <code id="aliasText">ROMIYMATI2027</code></span>
+                            <button type="button" class="btn-copy" data-copy="aliasText">Copiar</button>
+                        </div>
+
+                        <div class="copy-row">
+                            <span><strong>CBU:</strong> <code id="cbuText">0000076500000005051089</code></span>
+                            <button type="button" class="btn-copy" data-copy="cbuText">Copiar</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__initials">R &amp; M</p>
+            <p class="footer__text">¡Gracias por ser parte de nuestra historia! Te esperamos para brindar juntos.</p>
+            <p class="footer__pd footer__text">PD:
+                No te
+                olvides de escuchar
+                este <a href="https://www.youtube.com/watch?v=o3766wFOG_Q" target="_blank"><b>temazo! ♫</b></a></p>
+        </div>
+    </footer>
+
+    <dialog class="modal" id="dressModal" aria-labelledby="modalTitle">
+        <div class="modal__box vintage-frame vintage-frame--card">
+            <svg class="corner corner--tl" aria-hidden="true">
+                <use href="#corner-ornament" />
+            </svg>
+            <svg class="corner corner--tr" aria-hidden="true">
+                <use href="#corner-ornament" />
+            </svg>
+            <svg class="corner corner--bl" aria-hidden="true">
+                <use href="#corner-ornament" />
+            </svg>
+            <svg class="corner corner--br" aria-hidden="true">
+                <use href="#corner-ornament" />
+            </svg>
+
+            <button type="button" class="modal__close" id="closeDressModal" aria-label="Cerrar ventana">✕</button>
+
+            <h2 class="section__title" id="modalTitle">¿Cómo puedo ir vestido?</h2>
+            <p class="modal__lead">Código de vestimenta: <strong>Cocktail</strong></p>
+
+            <div class="dress-grid">
+                <div class="dress-card">
+                    <h3 class="dress-card__title">👗 Mujeres</h3>
+                    <ul class="dress-card__list">
+                        <li>Vestido largo, midi o mono elegante.</li>
+                        <li>Podés usar tonos pastel, joya, estampados sutiles o negros.</li>
+                        <li><strong>Importante:</strong> Evitar el color blanco, marfil o beige claro (reservados para
+                            la novia).</li>
+                        <li>Sugerencia: zapatos cómodos o cambio para la pista de baile.</li>
+                    </ul>
+                </div>
+
+                <div class="dress-card">
+                    <h3 class="dress-card__title">🤵 Varones</h3>
+                    <ul class="dress-card__list">
+                        <li>Traje oscuro o claro con camisa de vestir.</li>
+                        <li>Corbata o moño opcional.</li>
+                        <li>Pantalón de vestir + saco / blazer elegante.</li>
+                        <li>Zapatos de vestir (evitar zapatillas deportivas o jeans).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
