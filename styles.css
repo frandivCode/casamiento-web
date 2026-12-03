@@ -33,9 +33,6 @@
     --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* =========================================================
-   RESET & BASE MOBILE-FIRST (Xiaomi, iPhone, Samsung, Moto)
-   ========================================================= */
 *,
 *::before,
 *::after {
@@ -267,9 +264,6 @@ a {
     }
 }
 
-/* =========================================================
-   SOBRE / CARTA DE ENTRADA CON SELLO DE LACRE (R & M)
-   ========================================================= */
 body.envelope-locked {
     overflow: hidden;
     height: 100svh;
